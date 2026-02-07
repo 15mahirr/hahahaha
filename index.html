@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry Veduu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#ffd6e8,#ffeaf4);
+}
+
+.card{
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(12px);
+    padding:35px 30px;
+    border-radius:20px;
+    width:90%;
+    max-width:380px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+h1{
+    font-family:'Pacifico', cursive;
+    color:#ff6fa5;
+    margin-bottom:10px;
+}
+
+p{
+    font-size:14px;
+    color:#555;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+button{
+    border:none;
+    padding:12px 24px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#ff8fba,#ff5f9e);
+    color:white;
+    font-size:14px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:18px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-110vh); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+    <h1>Sorry Veduu 🥺</h1>
+    <p>
+        I may not be perfect with words,<br>
+        but my heart really means this.<br><br>
+        I’m truly sorry if I hurt you,<br>
+        even without knowing it.
+    </p>
+    <button onclick="openSorry()">Tap here 💗</button>
+</div>
+
+<script>
+function openSorry(){
+    const card = document.getElementById("mainCard");
+    card.innerHTML = `
+        <h1>For you, Veduu 🌸</h1>
+        <p>
+        I’m sorry… really sorry.<br>
+        Your smile matters to me more than you know.<br><br>
+        Please don’t stay upset with me.<br>
+        I value you… a lot.
+        </p>
+        <button onclick="forgive()">Can you forgive me? 🤍</button>
+    `;
+}
+
+function forgive(){
+    const card = document.getElementById("mainCard");
+    card.innerHTML = `
+        <h1>Thank you Veduu 🫶</h1>
+        <p>
+        No big words…<br>
+        Just one small promise —<br>
+        I’ll be more careful with your heart.
+        </p>
+    `;
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💗";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (4 + Math.random()*4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{ heart.remove(); },8000);
+}
+
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
